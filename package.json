@@ -1,0 +1,20 @@
+{
+  "name": "imperial-dominion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Imperial Dominion — Real-time strategy, combat & imperial court game monorepo",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "dev:web": "pnpm --filter @imperial/web dev",
+    "dev:api": "pnpm --filter @imperial/api start:dev",
+    "dev:all": "pnpm --filter @imperial/core build && pnpm --parallel --filter @imperial/web --filter @imperial/api dev",
+    "build": "pnpm -r build",
+    "test:core": "pnpm --filter @imperial/core test"
+  }
+}
